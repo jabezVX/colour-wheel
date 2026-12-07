@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f0">
+    <meta name="description" content="Explore colour theory and create harmonious colour palettes from an interactive colour wheel.">
+    <title>Hue & Harmony — colour palette studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Hue and Harmony home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>hue<span class="brand-amp">&</span>harmony</span>
+        </a>
+        <div class="topbar-note"><span class="status-dot"></span> A little colour theory goes a long way</div>
+        <button class="about-button" type="button" id="about-button">How it works <span aria-hidden="true">↗</span></button>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div class="eyebrow"><span class="eyebrow-line"></span> THE COLOUR STUDIO <span class="eyebrow-line"></span></div>
+          <h1>Find your <span>colour harmony.</span></h1>
+          <p>Pick a colour. We’ll find the ones that belong with it.</p>
+        </section>
+
+        <section class="studio" aria-label="Colour palette generator">
+          <aside class="controls-panel">
+            <div class="panel-heading">
+              <span class="step-number">01</span>
+              <div>
+                <h2>Choose a colour</h2>
+                <p>Start anywhere on the wheel</p>
+              </div>
+            </div>
+
+            <div class="wheel-wrap">
+              <div class="wheel" id="colour-wheel" role="slider" aria-label="Choose a hue" aria-valuemin="0" aria-valuemax="359" aria-valuenow="16" tabindex="0">
+                <div class="wheel-center"><span class="wheel-center-label">YOUR<br>STARTING<br>COLOUR</span></div>
+                <div class="wheel-marker" id="wheel-marker" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="colour-input-row">
+              <label class="sr-only" for="base-colour">Starting colour</label>
+              <input class="colour-picker" id="base-colour" type="color" value="#e76f51">
+              <div class="hex-field">
+                <label for="hex-value">HEX</label>
+                <input id="hex-value" type="text" value="#E76F51" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Hex colour value">
+              </div>
+              <button class="random-button" id="random-colour" type="button" aria-label="Choose a random colour" title="Surprise me">↻</button>
+            </div>
+
+            <div class="hue-control">
+              <div class="range-label"><label for="hue-range">HUE</label><span id="hue-label">16°</span></div>
+              <input id="hue-range" type="range" min="0" max="359" value="16" aria-label="Hue">
+            </div>
+
+            <div class="panel-divider"></div>
+
+            <div class="panel-heading scheme-heading">
+              <span class="step-number">02</span>
+              <div>
+                <h2>Choose a harmony</h2>
+                <p>Each one follows a colour rule</p>
+              </div>
+            </div>
+            <div class="scheme-list" role="group" aria-label="Colour harmony">
+              <button class="scheme-button is-active" data-scheme="complementary" type="button" aria-pressed="true">
+                <span class="scheme-icon complementary-icon" aria-hidden="true"><i></i><i></i></span>
+                <span class="scheme-copy"><strong>Complementary</strong><small>Opposites attract</small></span>
+                <span class="scheme-count">2</span>
+              </button>
+              <button class="scheme-button" data-scheme="analogous" type="button" aria-pressed="false">
+                <span class="scheme-icon analogous-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="scheme-copy"><strong>Analogous</strong><small>Neighbours on the wheel</small></span>
+                <span class="scheme-count">4</span>
+              </button>
+              <button class="scheme-button" data-scheme="triadic" type="button" aria-pressed="false">
+                <span class="scheme-icon triadic-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="scheme-copy"><strong>Triadic</strong><small>Three evenly spaced</small></span>
+                <span class="scheme-count">3</span>
+              </button>
+              <button class="scheme-button" data-scheme="split-complementary" type="button" aria-pressed="false">
+                <span class="scheme-icon split-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="scheme-copy"><strong>Split complementary</strong><small>A softer contrast</small></span>
+                <span class="scheme-count">3</span>
+              </button>
+              <button class="scheme-button" data-scheme="tetradic" type="button" aria-pressed="false">
+                <span class="scheme-icon tetradic-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="scheme-copy"><strong>Tetradic</strong><small>Four-corner balance</small></span>
+                <span class="scheme-count">4</span>
+              </button>
+            </div>
+          </aside>
+
+          <section class="palette-panel" aria-live="polite">
+            <div class="palette-header">
+              <div>
+                <div class="palette-kicker"><span class="step-number">03</span> YOUR PALETTE</div>
+                <h2 id="palette-title">Complementary <span class="title-period">.</span></h2>
+                <p id="palette-description">Two colours, opposite sides of the wheel. Bold contrast, naturally balanced.</p>
+              </div>
+              <button class="copy-all-button" id="copy-palette" type="button">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"></rect><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path></svg>
+                <span>Copy palette</span>
+              </button>
+            </div>
+
+            <div class="swatches" id="swatches"></div>
+
+            <div class="palette-meta">
+              <div class="meta-legend"><span class="legend-dot"></span><span>Tap any colour to copy its HEX</span></div>
+              <span class="palette-count" id="palette-count">02 COLOURS</span>
+            </div>
+
+            <div class="theory-card">
+              <div class="theory-icon" aria-hidden="true">✳</div>
+              <div class="theory-content">
+                <span class="theory-label">THE THEORY</span>
+                <p id="theory-copy">Complementary colours sit opposite each other on the colour wheel. Together, they create high contrast and make each other feel more vivid.</p>
+              </div>
+              <div class="mini-wheel" aria-hidden="true"><span></span><i></i></div>
+            </div>
+
+            <div class="palette-footer">
+              <span>MADE WITH COLOUR THEORY</span>
+              <span class="footer-flower" aria-hidden="true">✳</span>
+              <span>MADE FOR YOUR NEXT BIG IDEA</span>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <dialog class="about-dialog" id="about-dialog">
+        <button class="dialog-close" id="dialog-close" type="button" aria-label="Close">×</button>
+        <span class="theory-label">A QUICK COLOUR LESSON</span>
+        <h2>Good colour isn't guesswork.</h2>
+        <p>The colour wheel maps hues by their relationships. Pick a starting hue, then choose a harmony to get combinations grounded in those relationships.</p>
+        <p><strong>Complementary</strong> colours are opposite. <strong>Analogous</strong> colours sit side by side. <strong>Triadic</strong> hues are evenly spaced, while <strong>split complementary</strong> and <strong>tetradic</strong> harmonies build richer contrasts.</p>
+        <p>These are helpful starting points, not hard rules. Trust your eye and make them yours.</p>
+      </dialog>
+    </div>
+  </body>
+</html>
